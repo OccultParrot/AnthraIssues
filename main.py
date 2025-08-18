@@ -13,6 +13,7 @@ load_dotenv()
 
 console = Console()
 
+# Add repositories and their metadata as needed.
 repositories: Dict[str, Dict[str, str]] = {
     "AnthraIssues": {"description": "The bot for making bug reports.", "owner": "occultparrot"},
     "AnthraSheets": {"description": "The website for writing Anthrax Character Sheets.", "owner": "occultparrot"},
