@@ -15,8 +15,16 @@ console = Console()
 
 # Add repositories and their metadata as needed.
 repositories: Dict[str, Dict[str, str]] = {
-    "AnthraIssues": {"description": "The bot for making bug reports.", "owner": "occultparrot"},
-    "AnthraSheets": {"description": "The website for writing Anthrax Character Sheets.", "owner": "occultparrot"},
+    "AnthraIssues":
+        {
+            "description": "The bot for making bug reports.",
+            "owner": "occultparrot"
+        },
+    "AnthraSheets":
+        {
+            "description": "The website for writing Anthrax Character Sheets.",
+            "owner": "occultparrot"
+        },
 }
 
 
@@ -24,10 +32,7 @@ def post_issue(title: str, body: str, bug_category: str) -> Tuple[int, str]:
     """
     Posts an issue to the GitHub repository.
     
-    TODO: ONCE BOT IS SET UP, PASS DISCORD USER OBJECT INSTEAD OF USERNAME STRING.
-    
-    :param bug_category: 
-    :param username: The discord username of the user creating the issue. 
+    :param bug_category: The repository that the bug is in.
     :param title: The title of the issue.
     :param body: The body of the issue.
     :return: Status code of the POST request.
@@ -78,8 +83,6 @@ class ReportBugDropdown(discord.ui.Select):
         super().__init__(placeholder="Select where the bug is...", min_values=1, max_values=1, options=options)
 
     async def callback(self, interaction: Interaction[ClientT], /) -> None:
-        print(interaction.user.id)
-        print(self.original_interaction.user.id)
         if interaction.user.id != self.original_interaction.user.id:
             await interaction.response.send_message("This dropdown isn't for you!", ephemeral=True)
             return
@@ -163,8 +166,6 @@ async def bug_report_callback(interaction: discord.Interaction, bug_description:
 *Reported by {interaction.user.name} ({interaction.user.id})*
 
 *Timestamp*: {interaction.created_at.date()} at {interaction.created_at.time()} UTC"""
-
-    print(body)
 
     status_code, issue_url = post_issue(
         bug_category=bug_category,
